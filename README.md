@@ -24,7 +24,7 @@ Cada tarjeta ofrece: **Guardar contacto** (vCard), **Llamar**, **Correo**, **Com
 | `index.html`, `404.html`, `robots.txt`, `.nojekyll` | Raíz neutra del sitio (sin listado de tarjetas). |
 | `recursos/` | Archivos compartidos: estilos, script, logo oficial a color e iconos. |
 | `<slug>/` | Una tarjeta: `index.html`, `contacto.vcf`, `manifest.webmanifest`, `sw.js`, `qr.svg`. |
-| `ejemplo/` | Única tarjeta incluida, **totalmente ficticia** («Nombre Ejemplo»). |
+| `ejemplo/` | Tarjeta **totalmente ficticia** («Nombre Ejemplo») para las pruebas. **No se publica** (desde la 0.3.0). |
 | `plantilla/tarjeta.js` | Plantilla pura `generarTarjeta(datos, opciones)` (sin APIs de Node; reutilizable desde Apps Script). |
 | `plantilla/vendor/` | Librería QR `qrcode-generator` (MIT, Kazuhiko Arase) y su licencia. |
 | `herramientas/` | `emitir.js`, `retirar.js`, `ejemplo.js` (no se publican). |
@@ -107,7 +107,7 @@ GitHub Pages.
 
 El workflow `.github/workflows/pages.yml` (al hacer push a `main`) pasa las pruebas unitarias y
 publica **solo** la raíz, `recursos/` y las carpetas de tarjeta. Nunca publica `herramientas/`,
-`tests/`, `plantilla/`, `node_modules/` ni la documentación. El resultado se guarda en la rama
+`tests/`, `plantilla/`, `node_modules/`, la documentación ni la tarjeta de ejemplo (`ejemplo/`). El resultado se guarda en la rama
 `gh-pages` (la genera el workflow; no se edita a mano). En el repositorio: *Settings → Pages →
 Source: Deploy from a branch → `gh-pages` / `(root)`*.
 

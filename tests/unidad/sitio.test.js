@@ -65,6 +65,22 @@ test('repositorio: las carpetas de tarjeta tienen solo los 5 archivos generados 
   }
 });
 
+test('workflow: la tarjeta de ejemplo no se publica (ni herramientas, tests, plantilla ni docs)', () => {
+  const yml = leer('.github/workflows/pages.yml');
+  const caso = /^\s*([a-z_|]+)\) continue ;;$/m.exec(yml);
+  assert.ok(caso, 'falta la lista de carpetas que no se publican');
+  const excluidas = caso[1].split('|');
+  for (const c of ['ejemplo', 'herramientas', 'tests', 'plantilla', 'node_modules', 'docs', '_site']) {
+    assert.ok(excluidas.includes(c), `${c}/ se publicaría`);
+  }
+  // Y de verdad: simula el paso «Preparar la carpeta del sitio» con las carpetas del repositorio.
+  const publicadas = fs.readdirSync(RAIZ_REPO, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && !excluidas.includes(e.name))
+    .filter((e) => ['sw.js', 'contacto.vcf', 'index.html'].every((f) => fs.existsSync(path.join(RAIZ_REPO, e.name, f))))
+    .map((e) => e.name);
+  assert.ok(!publicadas.includes('ejemplo'));
+});
+
 test('ejemplo: datos totalmente ficticios', () => {
   assert.equal(DATOS_EJEMPLO.nombre, 'Nombre Ejemplo');
   assert.equal(DATOS_EJEMPLO.cargo, 'Delegado sindical');

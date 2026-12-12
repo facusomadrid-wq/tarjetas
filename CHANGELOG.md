@@ -2,6 +2,21 @@
 
 Formato basado en «Keep a Changelog». Fechas en AAAA-MM-DD.
 
+## [0.3.0] - 2026-12-12 — La tarjeta de ejemplo deja de publicarse · PENDIENTE DE PUBLICAR
+
+En la rama de trabajo: se publica al fusionar en `main` (el workflow reconstruye `gh-pages`). **Vuelta atrás:** revertir el
+commit y fusionar (el ejemplo vuelve a publicarse).
+
+### Cambiado
+- `.github/workflows/pages.yml`: la carpeta `ejemplo/` (tarjeta ficticia «Nombre Ejemplo») ya no se copia al sitio; sigue en
+  el repositorio solo para las pruebas (`npm run ejemplo` y la prueba de coherencia no cambian). Tras publicar, su enlace
+  `…/tarjetas/ejemplo/` da 404 y, si alguien la tenía guardada, su service worker la retira solo. Las tarjetas reales no cambian.
+- `package.json` pasa a 0.3.0.
+
+### Pruebas
+- Nueva (`tests/unidad/sitio.test.js`): la lista de carpetas que el workflow no publica incluye `ejemplo`, `herramientas`,
+  `tests`, `plantilla`, `node_modules`, `docs` y `_site`, y al simular el paso «Preparar la carpeta del sitio» el ejemplo no sale.
+
 ## [0.2.1] - 2026-11-24 — Workflow de Pages fijado por SHA (WEB-1)
 
 En la rama de trabajo, sin publicar: se publica al fusionar en `main` (el workflow reconstruye `gh-pages`). Las tarjetas
