@@ -1,7 +1,8 @@
 # Publica el sitio estático en GitHub Pages a través de la rama gh-pages
 # (Settings → Pages → Deploy from a branch → gh-pages / (root)).
 # Solo se publican: index.html, 404.html, robots.txt, .nojekyll, recursos/ y las carpetas de tarjeta
-# (las que contienen sw.js y contacto.vcf). Nunca herramientas/, tests/, plantilla/, node_modules/ ni documentación.
+# (las que contienen sw.js y contacto.vcf). Nunca herramientas/, tests/, plantilla/, node_modules/, documentación
+# ni la tarjeta de ejemplo (ejemplo/: solo sirve a las pruebas; desde la 0.3.0 no se publica).
 # Las acciones de GitHub van fijadas por SHA de commit, con su versión en un comentario (WEB-1, 24/11/2026).
 name: Publicar tarjetas en GitHub Pages
 
@@ -39,7 +40,7 @@ jobs:
           for carpeta in */; do
             carpeta="${carpeta%/}"
             case "$carpeta" in
-              herramientas|tests|plantilla|node_modules|recursos|docs|_site) continue ;;
+              herramientas|tests|plantilla|node_modules|recursos|docs|_site|ejemplo) continue ;;
             esac
             if [ -f "$carpeta/sw.js" ] && [ -f "$carpeta/contacto.vcf" ] && [ -f "$carpeta/index.html" ]; then
               mkdir -p "_site/$carpeta"
