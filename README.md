@@ -29,6 +29,7 @@ Cada tarjeta ofrece: **Guardar contacto** (vCard), **Llamar**, **Correo**, **Com
 | `plantilla/vendor/` | Librería QR `qrcode-generator` (MIT, Kazuhiko Arase) y su licencia. |
 | `herramientas/` | `emitir.js`, `retirar.js`, `ejemplo.js` (no se publican). |
 | `tests/` | Pruebas unitarias y de navegador (no se publican). |
+| `docs/` | Guiones para el administrador, p. ej. `ENSAYO_SUPRESION.md` (no se publican). |
 | `.github/workflows/pages.yml` | Publicación con GitHub Actions en la rama `gh-pages`. |
 
 ## Emitir una tarjeta
